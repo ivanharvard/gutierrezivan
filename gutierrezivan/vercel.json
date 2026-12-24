@@ -5,6 +5,10 @@
       "destination": "/pdf/Remembering_to_Forget.pdf"
     },
     {
+      "source": "/cdn",
+      "destination": "/pdf/Content_Delivery_Project.pdf"
+    },
+    {
       "source": "/clipforge",
       "destination": "/clipforge/index.html"
     },
