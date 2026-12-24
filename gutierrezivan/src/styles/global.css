@@ -92,11 +92,27 @@ p {
   position: relative;
 }
 
-.tear {
+.dusk {
   position: absolute;
   inset: auto 0 -1px;
-  height: 25px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='24' shape-rendering='crispEdges'%3E%3Cpath fill='%23050507' d='M0 14h10v10h-10zM10 6h10v18h-10zM60 6h10v18h-10zM90 10h10v14h-10zM120 14h10v10h-10zM140 14h20v10h-20zM170 14h20v10h-20zM210 6h20v18h-20zM240 0h10v24h-10zM290 14h20v10h-20zM310 6h10v18h-10zM320 14h30v10h-30zM350 0h30v24h-30zM380 18h10v6h-10zM390 14h20v10h-20zM420 0h10v24h-10zM430 0h20v24h-20zM480 18h30v6h-30zM510 14h30v10h-30zM540 10h10v14h-10zM550 10h30v14h-30zM580 10h10v14h-10zM600 14h10v10h-10z'/%3E%3C/svg%3E") repeat-x bottom;
+  height: 420px;
+  background: url("/images/dusk.png") 50% 100% / 1024px 420px repeat-x;
+  image-rendering: pixelated;
+  pointer-events: none;
+}
+
+/* room for the dusk below the last line of text */
+.heaven {
+  padding-bottom: 340px;
+}
+
+/* the engraving comes up slowly out of the black */
+.fall .sky::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 460px;
+  background: linear-gradient(var(--night), transparent);
 }
 
 /* ==== layout ==== */
@@ -185,7 +201,7 @@ pre {
 /* ==== the fall ==== */
 
 .fall section:first-child {
-  padding-top: 7rem;
+  padding-top: 3rem;
 }
 
 .fall article {

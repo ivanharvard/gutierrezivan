@@ -28,7 +28,7 @@ export default function App() {
           <Projects />
         </div>
 
-        <div className="tear" />
+        <div className="dusk" />
       </div>
 
       <div className="realm fall">
