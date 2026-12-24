@@ -1,6 +1,10 @@
 {
   "rewrites": [
     {
+      "source": "/forget",
+      "destination": "/pdf/Remembering_to_Forget.pdf"
+    },
+    {
       "source": "/clipforge",
       "destination": "/clipforge/index.html"
     },
