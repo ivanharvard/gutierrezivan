@@ -46,7 +46,7 @@ void main() {
   float heat = 0.;
   for (int i = 0; i < ${TRAIL}; i++) {
     vec2 d = p - trail[i].xy;
-    heat += exp(-trail[i].z * 1.6 - dot(d, d) / 275.);
+    heat += exp(-trail[i].z * 2. - dot(d, d) / 275.);
   }
   float seed = hash(p.x * .71 + p.y * 1.93);
   q += (vec2(hash(seed * 13.7), hash(seed * 7.3) + .4) - .5) * min(1., heat) * 46.;
@@ -130,7 +130,7 @@ export function paintSky(canvas: HTMLCanvasElement, realm: Realm) {
   const belowHero = section.querySelector("[data-below-hero]");
   const still = matchMedia("(prefers-reduced-motion: reduce)");
   const wideScreen = matchMedia("(min-width: 821px)");
-  const mouse = { x: 0, y: 0, here: false };
+  const mouse = { x: 0, y: 0, here: false, moved: false, age: 0 };
   const trail: { x: number; y: number; age: number }[] = [];
 
   let images: HTMLImageElement[] = [];
@@ -162,14 +162,16 @@ export function paintSky(canvas: HTMLCanvasElement, realm: Realm) {
     const seconds = Math.min(0.1, (ms - drawn) / 1000);
     drawn = ms;
     for (const point of trail) point.age += seconds;
+    mouse.age = mouse.moved ? 0 : mouse.age + seconds; // a resting pointer dies out too
     const x = (mouse.x - box.left) / PIXEL;
     const y = (mouse.y - box.top) / PIXEL;
-    if (mouse.here && (!trail[0] || trail[0].age > 1.5 || Math.hypot(x - trail[0].x, y - trail[0].y) > STEP)) {
+    if (mouse.here && mouse.moved && (!trail[0] || trail[0].age > 1.5 || Math.hypot(x - trail[0].x, y - trail[0].y) > STEP)) {
       trail.unshift({ x, y, age: 0 });
       trail.length = Math.min(trail.length, TRAIL - 1);
     }
+    mouse.moved = false;
     const points = new Float32Array(TRAIL * 3).fill(99);
-    if (mouse.here && !still.matches) points.set([x, y, 0]);
+    if (mouse.here && !still.matches) points.set([x, y, mouse.age]);
     trail.forEach((point, i) => points.set([point.x, point.y, point.age], (i + 1) * 3));
     gl.uniform3fv(uniform("trail"), points);
     gl.uniform2f(uniform("gap"), gap ? ((gap.top + gap.bottom) / 2 - box.top) / PIXEL : 0, gap ? gap.height / 2 / PIXEL + 1 : 1);
@@ -213,6 +215,7 @@ export function paintSky(canvas: HTMLCanvasElement, realm: Realm) {
       mouse.x = event.clientX;
       mouse.y = event.clientY;
       mouse.here = !still.matches;
+      mouse.moved = true;
     }, { signal });
   }
   document.documentElement.addEventListener("pointerleave", () => {
