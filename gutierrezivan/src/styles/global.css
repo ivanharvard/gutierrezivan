@@ -5,7 +5,7 @@
   --ink: #10141f;
   --night: #050507;
   --red: #c4123c;
-  --title: "Manufacturing Consent", "IM Fell English", serif;
+  --title: "IM Fell Double Pica", "IM Fell English", serif;
   color-scheme: light;
 }
 
@@ -114,7 +114,7 @@ p {
 }
 
 h1 {
-  font: 400 clamp(5.5rem, 21vw, 18rem) / 0.8 var(--title);
+  font: 400 clamp(4rem, 21.5vw, 16rem) / 0.8 var(--title);
   text-shadow: 0 0 0.06em #fff, 0 0 0.18em #fff, 0 0 0.4em #fff;
 }
 
