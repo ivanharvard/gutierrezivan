@@ -1,1 +1,0 @@
-export type Section = 'root' | 'about' | 'projects' | 'contact' | 'experience';

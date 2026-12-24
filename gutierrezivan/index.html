@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#1a1a1a" />
+    <meta name="theme-color" content="#f3f6fb" />
     <meta
       name="description"
       content="Ivan Gutierrez is a Harvard computer scientist and software engineer working across systems, data, privacy, and education."
@@ -14,7 +14,7 @@
       content="Software engineering, data science, privacy research, and computer science education."
     />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="/images/avatar.jpg" />
+    <meta property="og:image" content="https://gutierrezivan.com/images/og.jpg" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -34,33 +34,14 @@
         ]
       }
     </script>
-    <script>
-      (function () {
-        try {
-          var saved = localStorage.getItem('theme');
-          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-          var theme = !saved || saved === 'toggle' ? 'dark' : saved === 'auto' ? (prefersDark ? 'dark' : 'light') : saved;
-          document.documentElement.setAttribute('data-theme', theme);
-          document.documentElement.classList.add('theme-prevent-transition');
-        } catch (error) {
-          document.documentElement.setAttribute('data-theme', 'dark');
-        }
-      })();
-    </script>
-    <style>
-      html, body { background: #1a1a1a; color: #f4f2ed; }
-      #root { min-height: 100dvh; }
-      html.theme-prevent-transition * { transition: none !important; }
-    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Jacquard+24&display=swap" />
+    <link rel="preload" as="image" href="/images/angels/rose.jpg" />
     <title>Ivan Gutierrez — Software Engineer</title>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><!--app--></div>
     <script type="module" src="/src/main.tsx"></script>
-    <script>
-      window.addEventListener('load', function () {
-        document.documentElement.classList.remove('theme-prevent-transition');
-      });
-    </script>
   </body>
 </html>

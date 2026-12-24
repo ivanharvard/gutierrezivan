@@ -1,83 +1,51 @@
-import { useCallback, useEffect, useState } from 'react';
-import './styles/global.css';
-import RootHeader from './components/RootHeader';
-import SectionView from './components/SectionView';
-import TerminalOverlay from './components/TerminalOverlay';
-import { applyAuto, getTheme, setTheme } from './theme';
-import type { Section } from './types/section';
-
-const savedTheme = getTheme();
-if (savedTheme === 'auto') {
-  applyAuto();
-} else {
-  setTheme(savedTheme);
-}
+import Experience from "./components/Experience";
+import Projects from "./components/Projects";
+import Sky from "./components/Sky";
+import { getBio, PROFILE } from "./data/profile";
 
 export default function App() {
-  const [terminalOpen, setTerminalOpen] = useState(false);
-
-  const navigateTo = useCallback((section: Section) => {
-    const targetId = section === 'root' ? 'top' : section;
-    document.getElementById(targetId)?.scrollIntoView({
-      behavior: 'smooth',
-      block: 'start',
-    });
-  }, []);
-
-  useEffect(() => {
-    const legacySection = window.location.hash.slice(1) as Section;
-    const validSections: Section[] = ['about', 'projects', 'experience', 'contact'];
-
-    if (validSections.includes(legacySection)) {
-      requestAnimationFrame(() => navigateTo(legacySection));
-    }
-  }, [navigateTo]);
-
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      const isTerminalInput = document.activeElement?.classList.contains('terminal-input');
-
-      if (event.key === '`' && !terminalOpen && !isTerminalInput) {
-        event.preventDefault();
-        setTerminalOpen(true);
-      }
-
-      if (event.key === 'Escape') {
-        setTerminalOpen(false);
-      }
-    };
-
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [terminalOpen]);
-
   return (
-    <div className="site-shell" id="top">
-      <a className="skip-link" href="#main-content">Skip to content</a>
-      <RootHeader
-        onNavigate={navigateTo}
-        onOpenTerminal={() => setTerminalOpen(true)}
-      />
+    <main>
+      <div className="realm heaven">
+        <Sky realm="heaven" />
 
-      <main id="main-content">
-        <SectionView
-          onNavigate={navigateTo}
-          onOpenTerminal={() => setTerminalOpen(true)}
-        />
-      </main>
+        <header className="hero">
+          <h1>Ivan<br />Gutierrez</h1>
+          <nav aria-label="Links">
+            <a href={PROFILE.resumeUrl}>Resume</a>
+            <a href={PROFILE.githubUrl}>GitHub</a>
+            <a href={PROFILE.linkedinUrl}>LinkedIn</a>
+            <a href="#contact">Email</a>
+          </nav>
+        </header>
 
-      <footer className="site-footer">
-        <button type="button" className="text-button" onClick={() => navigateTo('root')}>
-          Back to top <span aria-hidden="true">&uarr;</span>
-        </button>
-      </footer>
+        <div className="wrap" data-below-hero>
+          <section id="about" aria-label="About">
+            <img className="face" src="/images/portrait.png" alt="Ivan Gutierrez" width="208" height="208" />
+            {getBio().map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+          </section>
+          <div className="gap" />
+          <Projects />
+        </div>
 
-      <TerminalOverlay
-        open={terminalOpen}
-        onOpen={() => setTerminalOpen(true)}
-        onClose={() => setTerminalOpen(false)}
-        navigate={navigateTo}
-      />
-    </div>
+        <div className="tear" />
+      </div>
+
+      <div className="realm fall">
+        <Sky realm="fall" />
+
+        <div className="wrap">
+          <Experience />
+          <div className="gap" />
+          <section className="contact" id="contact" aria-label="Contact">
+            <a className="mail" href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
+            <p>
+              <a href={PROFILE.githubUrl}>GitHub</a>, <a href={PROFILE.linkedinUrl}>LinkedIn</a>,{" "}
+              <a href={PROFILE.resumeUrl}>resume</a>. Engravings by Gustave Doré.
+            </p>
+          </section>
+        </div>
+      </div>
+    </main>
   );
 }
