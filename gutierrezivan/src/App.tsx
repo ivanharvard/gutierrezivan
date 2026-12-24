@@ -19,6 +19,14 @@ export default function App() {
     return () => watcher.disconnect();
   }, []);
 
+  // the arrow is only there until you start scrolling
+  useEffect(() => {
+    const update = () => document.documentElement.classList.toggle("scrolled", scrollY > 30);
+    update();
+    addEventListener("scroll", update, { passive: true });
+    return () => removeEventListener("scroll", update);
+  }, []);
+
   return (
     <main>
       <div className="realm heaven">
@@ -32,6 +40,11 @@ export default function App() {
             <a href={PROFILE.linkedinUrl}>LinkedIn</a>
             <a href="#contact">Email</a>
           </nav>
+          <a className="down" href="#about" aria-label="Scroll down">
+            <svg viewBox="0 0 16 28" width="16" height="28" aria-hidden="true">
+              <path d="M8 1v25M1.5 19.5 8 26l6.5-6.5" />
+            </svg>
+          </a>
         </header>
 
         <div className="wrap" data-below-hero>
