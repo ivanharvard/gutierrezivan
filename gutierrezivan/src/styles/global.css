@@ -5,7 +5,7 @@
   --ink: #10141f;
   --night: #050507;
   --red: #c4123c;
-  --title: "Jacquard 24", "IM Fell English", serif;
+  --title: "Grenze Gotisch", "IM Fell English", serif;
   color-scheme: light;
 }
 
@@ -114,7 +114,7 @@ p {
 }
 
 h1 {
-  font: 400 clamp(5rem, 19vw, 17rem) / 0.72 var(--title);
+  font: 500 clamp(6rem, 22vw, 18rem) / 0.76 var(--title);
   text-shadow: 0 0 0.06em #fff, 0 0 0.18em #fff, 0 0 0.4em #fff;
 }
 
@@ -143,7 +143,7 @@ section {
 
 h2 {
   margin-bottom: 2.5rem;
-  font: 400 clamp(3.5rem, 8vw, 6rem) / 0.85 var(--title);
+  font: 500 clamp(3.75rem, 8vw, 6rem) / 0.85 var(--title);
 }
 
 h3 {
@@ -228,7 +228,7 @@ pre {
   width: fit-content;
   max-width: 100%;
   margin-bottom: 2rem;
-  font: 400 clamp(2rem, 8.6vw, 8rem) / 0.95 var(--title);
+  font: 500 clamp(2.25rem, 9.6vw, 8rem) / 1 var(--title);
   text-decoration: none;
   text-shadow: 0 0 0.1em var(--night), 0 0 0.3em var(--night);
   overflow-wrap: anywhere;
