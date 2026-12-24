@@ -7,6 +7,7 @@ const PICTURES = {
 };
 
 const PIXEL = 2; // css pixels per drawn pixel
+const BLEED = 120; // css pixels drawn past the top and bottom, same as --bleed
 const FRAME = 1000 / 31; // about 30fps to save phone batteries
 const TRAIL = 20; // points the pointer leaves behind
 const STEP = 10; // drawn pixels between points
@@ -18,7 +19,7 @@ precision highp float;
 uniform sampler2D a, b;
 uniform vec2 size, gap, ratio;
 uniform vec3 trail[${TRAIL}]; // trail is x, y and age in seconds
-uniform float time, below, wide, scroll, dark;
+uniform float bleed, time, below, wide, scroll, dark;
 
 float bayer2(vec2 p) { p = mod(floor(p), 2.); return mod(2. * p.x + 3. * p.y, 4.); }
 float bayer(vec2 p) { return (16. * bayer2(p) + 4. * bayer2(p / 2.) + bayer2(p / 4.)) / 64.; }
@@ -33,7 +34,7 @@ float engraving(sampler2D s, vec2 p, float r, float cx, float k, vec2 focus) {
 }
 
 void main() {
-  vec2 p = vec2(gl_FragCoord.x, size.y - gl_FragCoord.y);
+  vec2 p = vec2(gl_FragCoord.x, size.y + bleed - gl_FragCoord.y);
 
   // slow drift
   vec2 q = p + vec2(sin(p.y * .021 + time * .5), cos(p.x * .017 + time * .4)) * 2.5;
@@ -145,6 +146,7 @@ export function paintSky(canvas: HTMLCanvasElement, realm: Realm) {
     const box = canvas.getBoundingClientRect();
     const width = Math.ceil(box.width / PIXEL);
     const height = Math.ceil(box.height / PIXEL);
+    const top = box.top + BLEED;
     if (canvas.width !== width || canvas.height !== height) {
       canvas.width = width;
       canvas.height = height;
@@ -156,7 +158,8 @@ export function paintSky(canvas: HTMLCanvasElement, realm: Realm) {
     gl.uniform1i(uniform("a"), 0);
     gl.uniform1i(uniform("b"), images.length - 1);
     gl.uniform2f(uniform("ratio"), images[0].width / images[0].height, images.at(-1)!.width / images.at(-1)!.height);
-    gl.uniform2f(uniform("size"), width, height);
+    gl.uniform2f(uniform("size"), width, height - (2 * BLEED) / PIXEL);
+    gl.uniform1f(uniform("bleed"), BLEED / PIXEL);
 
     // the first point is the pointer and the rest are where it has been
     const seconds = Math.min(0.1, (ms - drawn) / 1000);
@@ -164,7 +167,7 @@ export function paintSky(canvas: HTMLCanvasElement, realm: Realm) {
     for (const point of trail) point.age += seconds;
     mouse.age = mouse.moved ? 0 : mouse.age + seconds; // a resting pointer dies out too
     const x = (mouse.x - box.left) / PIXEL;
-    const y = (mouse.y - box.top) / PIXEL;
+    const y = (mouse.y - top) / PIXEL;
     if (mouse.here && mouse.moved && (!trail[0] || trail[0].age > 1.5 || Math.hypot(x - trail[0].x, y - trail[0].y) > STEP)) {
       trail.unshift({ x, y, age: 0 });
       trail.length = Math.min(trail.length, TRAIL - 1);
@@ -174,7 +177,7 @@ export function paintSky(canvas: HTMLCanvasElement, realm: Realm) {
     if (mouse.here && !still.matches) points.set([x, y, mouse.age]);
     trail.forEach((point, i) => points.set([point.x, point.y, point.age], (i + 1) * 3));
     gl.uniform3fv(uniform("trail"), points);
-    gl.uniform2f(uniform("gap"), gap ? ((gap.top + gap.bottom) / 2 - box.top) / PIXEL : 0, gap ? gap.height / 2 / PIXEL + 1 : 1);
+    gl.uniform2f(uniform("gap"), gap ? ((gap.top + gap.bottom) / 2 - top) / PIXEL : 0, gap ? gap.height / 2 / PIXEL + 1 : 1);
     gl.uniform1f(uniform("below"), Math.min(1, Math.max(0, 1.15 - start / innerHeight)));
     gl.uniform1f(uniform("wide"), wideScreen.matches ? 1 : 0);
     gl.uniform1f(uniform("scroll"), -section.getBoundingClientRect().top / innerHeight);

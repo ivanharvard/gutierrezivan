@@ -5,6 +5,7 @@
   --ink: #10141f;
   --night: #050507;
   --red: #c4123c;
+  --bleed: 120px;
   --title: "IM Fell Double Pica", "IM Fell English", serif;
   color-scheme: light;
 }
@@ -75,27 +76,35 @@ section:not(.contact) p {
 
 .realm {
   position: relative;
+  isolation: isolate;
 }
 
 .fall {
   --red: #ff5478;
   background: var(--night);
   color: #e8eefb;
+  overflow: clip;
 }
 
 /* the canvas sticks to the screen but never leaves its realm */
+/* it bleeds past both ends since phones show the page behind their bars */
 .sky {
   position: absolute;
-  inset: 0;
+  inset: calc(-1 * var(--bleed)) 0 0;
+}
+
+/* keeps the canvas stuck through the last scroll */
+.fall .sky {
+  bottom: calc(-1 * var(--bleed));
 }
 
 .sky canvas {
   position: sticky;
-  top: 0;
+  top: calc(-1 * var(--bleed));
   display: block;
   width: 100%;
-  height: 100vh;
-  height: 100lvh;
+  height: calc(100vh + 2 * var(--bleed));
+  height: calc(100lvh + 2 * var(--bleed));
   max-height: 100%;
   image-rendering: pixelated;
 }
@@ -103,6 +112,15 @@ section:not(.contact) p {
 .hero,
 .wrap {
   position: relative;
+}
+
+/* webkit can paint the sticky canvas over text without its own layer */
+.hero,
+.wrap,
+.dusk,
+.fall .sky::after {
+  z-index: 1;
+  will-change: transform;
 }
 
 .dusk {
@@ -125,7 +143,7 @@ section:not(.contact) p {
   content: "";
   position: absolute;
   inset: 0 0 auto;
-  height: 460px;
+  height: calc(460px + var(--bleed));
   background: linear-gradient(var(--night), transparent);
 }
 
