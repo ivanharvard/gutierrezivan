@@ -1,9 +1,24 @@
+import { useEffect, useRef } from "react";
 import Experience from "./components/Experience";
 import Projects from "./components/Projects";
 import Sky from "./components/Sky";
 import { getBio, PROFILE } from "./data/profile";
 
 export default function App() {
+  const fall = useRef<HTMLDivElement>(null);
+
+  // the browser shows the root color when you scroll past either end
+  // so it has to match the half you are in
+  useEffect(() => {
+    const watcher = new IntersectionObserver(([entry]) => {
+      document.documentElement.classList.toggle("fallen", entry.isIntersecting);
+      document.querySelector('meta[name="theme-color"]')
+        ?.setAttribute("content", entry.isIntersecting ? "#050507" : "#f3f6fb");
+    }, { rootMargin: "0px 0px -50% 0px" });
+    watcher.observe(fall.current!);
+    return () => watcher.disconnect();
+  }, []);
+
   return (
     <main>
       <div className="realm heaven">
@@ -31,7 +46,7 @@ export default function App() {
         <div className="dusk" />
       </div>
 
-      <div className="realm fall">
+      <div className="realm fall" ref={fall}>
         <Sky realm="fall" />
 
         <div className="wrap">
