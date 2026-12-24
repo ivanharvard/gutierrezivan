@@ -62,6 +62,15 @@ p {
   margin: 0 0 1em;
 }
 
+/* longer texts are lowercase but names in links keep their capitals */
+section:not(.contact) p {
+  text-transform: lowercase;
+}
+
+.also a {
+  text-transform: none;
+}
+
 /* ==== heaven and the fall ==== */
 
 .realm {
@@ -209,6 +218,11 @@ pre {
   padding-top: 3rem;
 }
 
+/* wide enough for the longest job title and its date */
+#experience {
+  max-width: 42rem;
+}
+
 .fall article {
   margin-bottom: 2rem;
 }
@@ -232,6 +246,14 @@ pre {
 .fall time {
   color: #a9bbd9;
   white-space: nowrap;
+}
+
+.fall li p {
+  max-width: 34rem;
+  margin: 0.25rem 0 1.1rem;
+  color: #c9d5ea;
+  font-size: 1.1rem;
+  line-height: 1.45;
 }
 
 .contact {
@@ -265,5 +287,9 @@ pre {
 
   .contact {
     padding-top: 2rem;
+  }
+
+  .fall time {
+    display: block;
   }
 }

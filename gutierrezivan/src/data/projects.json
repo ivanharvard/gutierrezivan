@@ -1,16 +1,18 @@
 [
     {
-        "title": "BitterASM",
-        "blurb": "A metalanguage for constructing assembly languages that assumes practically nothing about the target architecture.",
-        "categories": ["open source"],
-        "liveUrl": "https://crates.io/crates/bitterasm",
-        "codeUrl": "https://github.com/ivanharvard/bitterasm",
-        "tags": ["Rust", "Assembly", "Compilers"],
-        "featured": true,
-        "sample": {
-            "note": "Instructions are macros, not language features. This is all of RISC-V add:",
-            "code": "pub macro add(\n    rd: Reg,\n    rs1: Reg,\n    rs2: Reg\n)\n    | emits LittleEndian<RType, 32>\n{\n    @emit r_type(OP, 0b000, 0b0000000, rd, rs1, rs2)\n}"
-        }
+        "title": "Remembering to Forget",
+        "blurb": "A co-authored security paper on two Chromium bugs that can bring back a signed-in page after you sign out, just by pressing the back button. It includes proposed fixes for Chromium and a one-cookie workaround for websites, evaluated on 17 sign-in software stacks.",
+        "categories": ["research"],
+        "liveUrl": "/pdf/Remembering_to_Forget.pdf",
+        "tags": ["Chromium", "Web Security", "Privacy"],
+        "featured": true
+    },
+    {
+        "title": "MIT Content Delivery Project",
+        "blurb": "A group project on sending one file from a single source to many machines as quickly as possible over an unreliable network. We built and compared three approaches, and the BitTorrent-style one was the most consistent.",
+        "liveUrl": "/pdf/Content_Delivery_Project.pdf",
+        "tags": ["Networking", "Distributed Systems"],
+        "featured": true
     },
     {
         "title": "An Infrastructure for Large-Scale Empirical Analysis of C-to-Rust Software Migrations",
@@ -18,6 +20,15 @@
         "categories": ["research"],
         "tags": ["Rust", "C", "Static Analysis", "Machine Learning", "Data Science"],
         "shortTitle": "research in progress on what it costs to migrate C to Rust"
+    },
+    {
+        "title": "BitterASM",
+        "blurb": "A metalanguage for constructing assembly languages that assumes practically nothing about the target architecture.",
+        "categories": ["open source"],
+        "liveUrl": "https://crates.io/crates/bitterasm",
+        "codeUrl": "https://github.com/ivanharvard/bitterasm",
+        "tags": ["Rust", "Assembly", "Compilers"],
+        "featured": true
     },
     {
         "title": "QGuider",

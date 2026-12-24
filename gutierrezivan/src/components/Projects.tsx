@@ -40,7 +40,7 @@ export default function Projects() {
         </article>
       ))}
 
-      <p>
+      <p className="also">
         Also:{" "}
         {rest.map((project, i) => (
           <Fragment key={project.title}>

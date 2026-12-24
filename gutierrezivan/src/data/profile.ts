@@ -8,13 +8,13 @@ export const PROFILE = {
 export function getHarvardRole() {
   const graduation = new Date('2027-05-15T23:59:59');
   return new Date() <= graduation
-    ? 'Harvard senior studying Computer Science and Statistics'
-    : 'Harvard graduate with an A.B. Double Concentration in Computer Science and Statistics';
+    ? 'harvard senior studying computer science and statistics'
+    : 'harvard graduate with an A.B. double concentration in computer science and statistics';
 }
 
 export function getBio() {
   return [
-    `Hey, I'm Ivan, a ${getHarvardRole()}. I grew up in Destin, Florida, and now live in Cambridge, Massachusetts. I care deeply about making computer science less daunting for people just starting out, regardless of background.`,
-    `I'm especially interested in privacy and security: the technologies designed to protect user data, and the ones designed to take it. Away from the keyboard, you'll usually find me at a movie theater proudly getting value from my AMC A-List.`,
+    `hey, i'm ivan, a ${getHarvardRole()}. i grew up in destin, florida, and now live in cambridge, massachusetts. i like to make stuff that is useful, beautiful, and fun (though sometimes it's only one or two of those).`,
+    `i'm interested in privacy, security, and open source software. i used to have an amc a-list so if you have a subscription plz invite me to go to the movies. also trying to learn mandarin on duolingo.`,
   ];
 }

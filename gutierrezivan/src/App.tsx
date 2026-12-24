@@ -56,7 +56,7 @@ export default function App() {
             <a className="mail" href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
             <p>
               <a href={PROFILE.githubUrl}>GitHub</a>, <a href={PROFILE.linkedinUrl}>LinkedIn</a>,{" "}
-              <a href={PROFILE.resumeUrl}>resume</a>. Engravings by Gustave Doré.
+              <a href={PROFILE.resumeUrl}>Resume</a>. Engravings by Gustave Doré.
             </p>
           </section>
         </div>

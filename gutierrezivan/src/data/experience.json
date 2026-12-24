@@ -34,13 +34,6 @@
         "organization": "Harvard University",
         "roles": [
             {
-                "title": "Teaching Fellow [CS50] @ Harvard College",
-                "startDate": "Aug. 2024",
-                "endDate": "Dec. 2024",
-                "location": "Cambridge, MA",
-                "blurb": "Lectured 15+ students on Computer Science basics and guided them in C, Python, SQL, HTML/CSS/Javascript, and Flask."
-            },
-            {
                 "title": "Teaching Fellow [CS50 (and AI) for Lawyers] @ Harvard Law School",
                 "startDate": "Jan. 2025",
                 "endDate": "Jan. 2025",
@@ -49,10 +42,11 @@
             },
             {
                 "title": "Teaching Fellow [CS50] @ Harvard College",
-                "startDate": "Aug. 2025",
-                "endDate": "Dec. 2025",
+                "startDate": "Aug. 2026",
+                "endDate": "Dec. 2026",
+                "dates": "Fall 2024, 2025, 2026",
                 "location": "Cambridge, MA",
-                "blurb": "Lectured 15+ students on Computer Science basics and guided them in C, Python, SQL, HTML/CSS/Javascript, and Flask."
+                "blurb": "Lectured 45+ students on computer science basics and guided them in C, Python, SQL, HTML/CSS/JavaScript, and Flask."
             }
         ],
         "url": "https://en.wikipedia.org/wiki/CS50",
@@ -62,12 +56,6 @@
         "type": "extracurricular",
         "organization": "HackHarvard Undergraduate Hackathon",
         "roles": [
-            {
-                "title": "Advisory Council Member",
-                "startDate": "Mar. 2026",
-                "location": "Cambridge, MA",
-                "blurb": "Hold a seat alongside previous HackHarvard directors and alumni to provide strategic and technical guidance for the future of the hackathon."
-            },
             {
                 "title": "Director",
                 "startDate": "Mar. 2025",
