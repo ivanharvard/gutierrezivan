@@ -1,33 +1,24 @@
 export type Realm = "heaven" | "fall";
 
-// order matches the numbers in the shader
-export const EFFECTS = ["glimpse", "halo", "ripple", "ash", "static", "lens"] as const;
-export type Effect = (typeof EFFECTS)[number];
-
-let effect: Effect = "glimpse";
-export function setEffect(next: Effect) {
-  effect = next;
-}
-
 // public domain engravings by gustave doré
 const PICTURES = {
-  heaven: ["/images/angels/rose.jpg", "/images/angels/host.jpg", "/images/angels/war.jpg"],
-  fall: ["/images/angels/war.jpg", "/images/angels/host.jpg"],
+  heaven: ["/images/angels/rose.jpg", "/images/angels/host.jpg"],
+  fall: ["/images/angels/war.jpg"],
 };
 
 const PIXEL = 2; // css pixels per drawn pixel
 const FRAME = 1000 / 31; // about 30fps to save phone batteries
-const TRAIL = 14; // points the pointer leaves behind
-const STEP = 20; // drawn pixels between points
+const TRAIL = 20; // points the pointer leaves behind
+const STEP = 10; // drawn pixels between points
 
 const VERTEX = "attribute vec2 p; void main() { gl_Position = vec4(p, 0., 1.); }";
 
 const FRAGMENT = `
 precision highp float;
-uniform sampler2D a, b, c;
-uniform vec2 size, gap;
-uniform vec3 ratio, trail[14]; // trail is x, y and age in seconds
-uniform float time, below, wide, scroll, dark, effect;
+uniform sampler2D a, b;
+uniform vec2 size, gap, ratio;
+uniform vec3 trail[${TRAIL}]; // trail is x, y and age in seconds
+uniform float time, below, wide, scroll, dark;
 
 float bayer2(vec2 p) { p = mod(floor(p), 2.); return mod(2. * p.x + 3. * p.y, 4.); }
 float bayer(vec2 p) { return (16. * bayer2(p) + 4. * bayer2(p / 2.) + bayer2(p / 4.)) / 64.; }
@@ -41,14 +32,6 @@ float engraving(sampler2D s, vec2 p, float r, float cx, float k, vec2 focus) {
   return texture2D(s, .03 + .94 * uv).r;
 }
 
-float fallen(sampler2D s, vec2 q, float r, float cx, float k) {
-  return pow(engraving(s, q, r, cx, k, vec2(.5, .36 + scroll * .02)), .8) * 1.35;
-}
-
-float risen(sampler2D s, vec2 q, float r) {
-  return pow(engraving(s, q, r, mix(.5, .72, wide), mix(1., .6, wide), vec2(.5, .56 + scroll * .02)), .6) * 1.25;
-}
-
 void main() {
   vec2 p = vec2(gl_FragCoord.x, size.y - gl_FragCoord.y);
 
@@ -59,77 +42,35 @@ void main() {
   float row = floor(p.y / 7.), beat = floor(time * 3.);
   q.x += step(.985, hash(row + beat * .37)) * 18. * (hash(row * 3.1 + beat) - .5) * (.3 + dark);
 
-  // how recently the pointer was near here
-  float heat = 0., band = 0.;
-  vec2 wave = vec2(0.);
-  for (int i = 0; i < 14; i++) {
+  // the picture crumbles to ash where the pointer has been
+  float heat = 0.;
+  for (int i = 0; i < ${TRAIL}; i++) {
     vec2 d = p - trail[i].xy;
-    float l = length(d) + .01, age = trail[i].z;
-    float life = exp(-age * 1.6);
-    heat += life * exp(-l * l / 1100.);
-    band = max(band, life * exp(-d.y * d.y / 500. - d.x * d.x / 12000.));
-    float ring = (l - age * 70.) / 9.;
-    wave += d / l * sin(ring * 2.2) * exp(-ring * ring) * exp(-age * 1.5) * min(1., age * 8.);
+    heat += exp(-trail[i].z * 1.6 - dot(d, d) / 275.);
   }
-  heat = min(1., heat);
-  vec2 head = p - trail[0].xy;
-  float there = step(trail[0].z, .001);
-
-  float glimpse = 0., halo = 0., clear = 0.;
-  if (effect < .5) {
-    glimpse = heat;
-  } else if (effect < 1.5) {
-    // a tilted ring that floats over the pointer
-    vec2 h = head + vec2(0., 17.);
-    h = mat2(.985, .17, -.17, .985) * h / vec2(25., 7.);
-    halo = there * exp(-pow((length(h) - 1.) * 4.5, 2.));
-    clear = there * exp(-dot(head, head) / 1700.);
-  } else if (effect < 2.5) {
-    q -= wave * 26.;
-  } else if (effect < 3.5) {
-    float seed = hash(p.x * .71 + p.y * 1.93);
-    q += (vec2(hash(seed * 13.7), hash(seed * 7.3) + .4) - .5) * heat * 46.;
-  } else if (effect < 4.5) {
-    float slip = floor(p.y / 3.);
-    q.x += (hash(slip + floor(time * 9.) * 1.7) - .5) * band * 90.;
-  } else {
-    q -= head / (length(head) + .01) * 22. * there * exp(-dot(head, head) / 9000.);
-  }
+  float seed = hash(p.x * .71 + p.y * 1.93);
+  q += (vec2(hash(seed * 13.7), hash(seed * 7.3) + .4) - .5) * min(1., heat) * 46.;
 
   // phones show the picture faintly behind text and fully in the gap
   float open = 1. - smoothstep(gap.y * .55, gap.y * 1.15, abs(p.y - gap.x));
   float side = smoothstep(.38, .68, p.x / size.x);
-  float art = mix(open, side, wide); // 0 where there is text
-
-  // the glimpse stays off the text so it can still be read
-  glimpse *= mix(mix(1., art, below), art, dark);
-  float night = step(.12 + .76 * bayer(p + 3.), glimpse);
-  night = abs(dark - night);
 
   float v;
-  if (night > .5) {
-    if (dark > .5) {
-      v = fallen(a, q, ratio.x, mix(.5, .7, wide), mix(1., .64, wide)) * mix(mix(.26, 1., open), side, wide);
-    } else {
-      float hero = wide * step(below, .5);
-      v = fallen(c, q, ratio.z, mix(mix(.5, .7, wide), .5, hero), mix(mix(1., .64, wide), 1., hero));
-    }
-    v += halo * 1.2 + clear * .3;
+  if (dark > .5) {
+    v = engraving(a, q, ratio.x, mix(.5, .7, wide), mix(1., .64, wide), vec2(.5, .36 + scroll * .02));
+    v = pow(v, .8) * 1.35 * mix(mix(.26, 1., open), side, wide);
   } else {
-    if (dark > .5) {
-      v = risen(b, q, ratio.y);
-    } else {
-      vec2 o = p - size * .5;
-      float hero = engraving(a, size * .5 + (q - size * .5) * (1. + .03 * sin(time * .25)), ratio.x, .5, 1., vec2(.5, .42));
-      hero = pow(hero, mix(1.8, 1.15, wide)) * 1.12 + .4 * exp(-dot(o, o) / (size.y * size.y * .05));
-      v = mix(hero, mix(1., risen(b, q, ratio.y), mix(mix(.16, 1., open), side, wide)), below);
-    }
-    v = mix(v, 1., clear) - halo * .85;
+    vec2 o = p - size * .5;
+    float hero = engraving(a, size * .5 + (q - size * .5) * (1. + .03 * sin(time * .25)), ratio.x, .5, 1., vec2(.5, .42));
+    hero = pow(hero, mix(1.8, 1.15, wide)) * 1.12 + .4 * exp(-dot(o, o) / (size.y * size.y * .05));
+    float host = engraving(b, q, ratio.y, mix(.5, .72, wide), mix(1., .6, wide), vec2(.5, .56 + scroll * .02));
+    host = mix(1., pow(host, .6) * 1.25, mix(mix(.16, 1., open), side, wide));
+    v = mix(hero, host, below);
   }
 
   float n = floor(clamp(v, 0., 1.) * 3. + bayer(p) * .98);
   vec3 ink;
-  if (night > .5) ink = n < .5 ? vec3(.02, .02, .027) : n < 1.5 ? vec3(.13, .17, .27) : n < 2.5 ? vec3(.5, .6, .79) : vec3(.93, .96, 1.);
+  if (dark > .5) ink = n < .5 ? vec3(.02, .02, .027) : n < 1.5 ? vec3(.13, .17, .27) : n < 2.5 ? vec3(.5, .6, .79) : vec3(.93, .96, 1.);
   else ink = n < .5 ? vec3(.33, .43, .62) : n < 1.5 ? vec3(.62, .72, .87) : n < 2.5 ? vec3(.86, .89, .96) : vec3(.953, .965, .984);
   gl_FragColor = vec4(ink, 1.);
 }`;
@@ -212,12 +153,9 @@ export function paintSky(canvas: HTMLCanvasElement, realm: Realm) {
 
     const gap = gapBox?.getBoundingClientRect();
     const start = belowHero?.getBoundingClientRect().top ?? 0;
-    const ratio = (i: number) => (images[i] ? images[i].width / images[i].height : 1);
     gl.uniform1i(uniform("a"), 0);
-    gl.uniform1i(uniform("b"), 1);
-    gl.uniform1i(uniform("c"), images.length - 1);
-    gl.uniform3f(uniform("ratio"), ratio(0), ratio(1), ratio(2));
-    gl.uniform1f(uniform("effect"), EFFECTS.indexOf(effect));
+    gl.uniform1i(uniform("b"), images.length - 1);
+    gl.uniform2f(uniform("ratio"), images[0].width / images[0].height, images.at(-1)!.width / images.at(-1)!.height);
     gl.uniform2f(uniform("size"), width, height);
 
     // the first point is the pointer and the rest are where it has been

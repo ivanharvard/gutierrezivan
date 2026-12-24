@@ -262,30 +262,3 @@ pre {
     padding-top: 2rem;
   }
 }
-
-/* only for trying effects out */
-.picker {
-  position: fixed;
-  inset: auto 0 1rem;
-  z-index: 9;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.4rem;
-}
-
-.picker button {
-  min-height: 44px;
-  padding: 0 1rem;
-  border: 1px solid var(--ink);
-  background: var(--paper);
-  color: var(--ink);
-  font: inherit;
-  font-size: 1.1rem;
-  cursor: pointer;
-}
-
-.picker button[aria-pressed="true"] {
-  background: var(--red);
-  color: #fff;
-}

@@ -1,5 +1,4 @@
 import Experience from "./components/Experience";
-import EffectPicker from "./components/EffectPicker";
 import Projects from "./components/Projects";
 import Sky from "./components/Sky";
 import { getBio, PROFILE } from "./data/profile";
@@ -47,7 +46,6 @@ export default function App() {
           </section>
         </div>
       </div>
-      <EffectPicker />
     </main>
   );
 }
